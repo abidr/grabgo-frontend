@@ -1,0 +1,102 @@
+'use client';
+
+import Button from '@/components/Button';
+import InputField from '@/components/InputField';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import * as z from 'zod';
+
+const register = z.object({
+  firstName: z.string().min(1),
+  lastName: z.string().min(1),
+  email: z.email(),
+  password: z.string().min(8),
+  phoneNumber: z.string().length(11),
+  gender: z.enum(['male', 'female']),
+  dateOfBirth: z.string().min(1),
+});
+
+export default function Register() {
+  const router = useRouter();
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [gender, setGender] = useState('');
+  const [dateOfBirth, setDateOfBirth] = useState('');
+  const [error, setError] = useState('');
+
+  const handleRegister = () => {
+    try {
+      setError('');
+      register.parse({
+        firstName,
+        lastName,
+        email,
+        password,
+        phoneNumber,
+        gender,
+        dateOfBirth,
+      });
+      router.push('/login');
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        setError(error.issues[0].message);
+      }
+    }
+  };
+  return (
+    <div className="w-96 ml-auto mr-auto mt-20 bg-white">
+      <div className="text-xl font-bold">GrabGo Register</div>
+      <div className="">
+        <InputField
+          label="First Name"
+          onChange={(e) => setFirstName(e.target.value)}
+        />
+        <InputField
+          label="Last Name"
+          onChange={(e) => setLastName(e.target.value)}
+        />
+        <InputField label="Email" onChange={(e) => setEmail(e.target.value)} />
+        <InputField
+          label="Phone Number"
+          onChange={(e) => setPhoneNumber(e.target.value)}
+        />
+        <div className="mb-4">
+          <label className="block text-sm font-medium text-gray-700">
+            Gender
+          </label>
+          <input
+            type="radio"
+            name="gender"
+            value="male"
+            onChange={(e) => setGender(e.target.value)}
+          />
+          Male
+          <input
+            type="radio"
+            name="gender"
+            value="female"
+            onChange={(e) => setGender(e.target.value)}
+          />
+          Female
+        </div>
+        <InputField
+          label="Date of Birth"
+          type="date"
+          onChange={(e) => setDateOfBirth(e.target.value)}
+        />
+        <InputField
+          label="Password"
+          type="password"
+          onChange={(e) => setPassword(e.target.value)}
+        />
+      </div>
+      {error && <p className="text-red-500 mb-4">{error}</p>}
+      <div className="">
+        <Button label="Register" onClick={handleRegister} />
+      </div>
+    </div>
+  );
+}
