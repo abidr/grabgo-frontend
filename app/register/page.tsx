@@ -2,6 +2,7 @@
 
 import Button from '@/components/Button';
 import InputField from '@/components/InputField';
+import axios from 'axios';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import * as z from 'zod';
@@ -27,7 +28,7 @@ export default function Register() {
   const [dateOfBirth, setDateOfBirth] = useState('');
   const [error, setError] = useState('');
 
-  const handleRegister = () => {
+  const handleRegister = async () => {
     try {
       setError('');
       register.parse({
@@ -39,16 +40,30 @@ export default function Register() {
         gender,
         dateOfBirth,
       });
+      await axios.post(`${process.env.NEXT_PUBLIC_API_ENDPOINT}/managers`, {
+        firstName,
+        lastName,
+        email,
+        password,
+        phoneNumber,
+        gender,
+        dateOfBirth,
+        status: 'active',
+      });
       router.push('/login');
     } catch (error) {
       if (error instanceof z.ZodError) {
         setError(error.issues[0].message);
+      } else if (axios.isAxiosError(error)) {
+        setError(
+          error.response?.data.message || 'Error registering. Please try again.'
+        );
       }
     }
   };
   return (
     <div className="w-96 ml-auto mr-auto mt-20 bg-white">
-      <div className="text-xl font-bold">GrabGo Register</div>
+      <div className="text-xl font-bold">GrabGo Manager Registration</div>
       <div className="">
         <InputField
           label="First Name"

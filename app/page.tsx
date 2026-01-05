@@ -1,18 +1,22 @@
 export default function Home() {
   return (
-    <div>
-      <div className="text-center py-40 bg-yellow-50">
-        <h1 className="text-3xl font-bold text-blue-500">Welcome to GrabGo!</h1>
-        <p className="mt-4">
-          Your one-stop solution for quick and easy food delivery.
+    <main className="min-h-screen bg-yellow-50 flex items-center justify-center px-4">
+      <div className="max-w-2xl text-center bg-white/80 backdrop-blur-md p-10 rounded-3xl shadow-xl">
+        <h1 className="text-4xl md:text-5xl font-extrabold text-gray-800">
+          Fast. Fresh. <span className="text-orange-600">GrabGo</span>
+        </h1>
+
+        <p className="mt-4 text-lg text-gray-600">
+          Your one-stop solution for food, groceries, and daily essentials —
+          delivered right to your door.
         </p>
+
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm text-gray-600">
+          <div className="p-4 rounded-xl bg-orange-50">Fast Delivery</div>
+          <div className="p-4 rounded-xl bg-orange-50">Multiple Services</div>
+          <div className="p-4 rounded-xl bg-orange-50">Secure Payments</div>
+        </div>
       </div>
-      <div className="text-center py-20">
-        <h1 className="text-2xl font-bold">Our Services</h1>
-        <p className="mt-4">
-          We offer a wide range of cuisines delivered right to your doorstep.
-        </p>
-      </div>
-    </div>
+    </main>
   );
 }
