@@ -62,7 +62,7 @@ export default function Register() {
     }
   };
   return (
-    <div className="w-96 ml-auto mr-auto mt-20 bg-white">
+    <div className="w-96 ml-auto mr-auto mt-20 bg-white p-8 shadow-md rounded-md">
       <div className="text-xl font-bold">GrabGo Manager Registration</div>
       <div className="">
         <InputField

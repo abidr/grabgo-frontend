@@ -48,7 +48,7 @@ export default function Login() {
     }
   };
   return (
-    <div className="w-96 ml-auto mr-auto mt-20 bg-white">
+    <div className="w-96 ml-auto mr-auto mt-20 bg-white p-8 shadow-md rounded-md">
       <div className="text-xl font-bold">GrabGo Login</div>
       <div className="">
         <InputField label="Email" onChange={(e) => setEmail(e.target.value)} />
